@@ -1,29 +1,15 @@
-# --- Credenziali e configurazioni con segreti ---
-# Credenziali DB e chiavi/salt WordPress (oggi si trova in wp-admin/)
-wp-config.php
-# Segreto di cache di WP Super Cache
-vecchio/wp-content/wp-cache-config.php
+# Il sito è solo HTML/CSS: nessun file PHP deve entrare nel repository
+*.php
+
+# Credenziali
 .env
 .env.*
 
-# --- Malware trovato sul sito compromesso (non versionare mai) ---
-/ZZZ_EXTRA WP/
-/wp-content/themes/bjwhzjjbuo/
-/wp-content/plugins/apikey/
-/wp-content/uploads/**/apikey*.zip
-# Nessun file PHP deve stare nelle cartelle uploads
-/wp-content/uploads/**/*.php
-/vecchio/wp-content/uploads/**/*.php
-
-# --- Cache, file generati e log ---
-/vecchio/wp-content/cache/
-/vecchio/wp-content/advanced-cache.php
-/vecchio/wp-content/ewww/
-/wp-content/upgrade/
-/wp-content/cache/
+# Archivi e log
+*.zip
 *.log
 
-# --- Sistema operativo ed editor ---
+# Sistema operativo ed editor
 Thumbs.db
 desktop.ini
 .DS_Store

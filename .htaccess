@@ -1,0 +1,8 @@
+# Configurazione Apache per il sito statico (hosting Aruba)
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Gli indirizzi del vecchio WordPress portano alla home
+RedirectMatch 301 ^/(wordpress|wp-admin|wp-content|wp-includes|feed|comments|category|tag|author)(/.*)?$ /
+RedirectMatch 301 ^/(wp-login|xmlrpc)\.php$ /

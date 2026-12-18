@@ -1,0 +1,264 @@
+/* anemos.club — foglio di stile unico del sito statico */
+
+:root {
+  --giallo: #ffd966;
+  --giallo-chiaro: #fff6d6;
+  --scuro: #444444;
+  --testo: #2b2b2b;
+  --testo-tenue: #5e5e5e;
+  --sfondo: #fbfaf7;
+  --bordo: #e6e1d3;
+  --viola: #7b3f98;
+  --rosso: #d7262a;
+  --arancio: #f08a24;
+  --verde: #2f9e44;
+  --blu: #2a5db0;
+  --larghezza: 46rem;
+  --raggio: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--testo);
+  background: var(--sfondo);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--viola); text-underline-offset: 0.15em; }
+a:hover { color: var(--rosso); }
+
+:focus-visible { outline: 3px solid var(--blu); outline-offset: 2px; }
+
+.salta {
+  position: absolute; left: -999px; top: 0;
+  background: var(--scuro); color: #fff; padding: 0.5rem 1rem; z-index: 10;
+}
+.salta:focus { left: 0; }
+
+/* ---------- Testata ---------- */
+
+.testata {
+  background: #fff;
+  border-bottom: 4px solid var(--giallo);
+}
+
+.testata__banner {
+  display: block;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.testata__banner img { width: 100%; }
+
+.arcobaleno {
+  height: 4px;
+  background: linear-gradient(90deg, var(--rosso), var(--arancio), var(--giallo), var(--verde), var(--blu), var(--viola));
+}
+
+.menu {
+  background: var(--scuro);
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  max-width: 70rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.menu a {
+  display: block;
+  padding: 0.7rem 0.85rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.menu a:hover { background: rgba(255, 217, 102, 0.2); color: #fff; }
+
+.menu a[aria-current="page"] {
+  background: var(--giallo);
+  color: var(--testo);
+}
+
+.menu .menu__iscriviti a { font-weight: 700; color: var(--giallo); }
+.menu .menu__iscriviti a[aria-current="page"] { color: var(--testo); }
+
+/* ---------- Contenuto ---------- */
+
+main {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { line-height: 1.25; color: var(--testo); }
+
+h1 {
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+  margin: 0 0 0.4rem;
+}
+
+h2 { font-size: 1.45rem; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.15rem; margin: 1.6rem 0 0.4rem; }
+
+p { margin: 0 0 1rem; }
+
+.sottotitolo {
+  color: var(--testo-tenue);
+  font-size: 1.15rem;
+  margin: 0 0 2rem;
+}
+
+.data {
+  color: var(--testo-tenue);
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+
+.figura { margin: 1.5rem 0; }
+.figura img { border-radius: var(--raggio); }
+.figura figcaption { color: var(--testo-tenue); font-size: 0.9rem; margin-top: 0.4rem; }
+
+.figura--destra { float: right; width: 45%; margin: 0.3rem 0 1rem 1.5rem; }
+.figura--ritratto { max-width: 22rem; }
+
+.citazione {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 5px solid var(--giallo);
+  background: var(--giallo-chiaro);
+  border-radius: 0 var(--raggio) var(--raggio) 0;
+  font-style: italic;
+}
+.citazione footer { font-style: normal; color: var(--testo-tenue); margin-top: 0.3rem; font-size: 0.95rem; }
+
+.riquadro {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1.25rem 1.4rem;
+  margin: 1.5rem 0;
+}
+.riquadro > :last-child { margin-bottom: 0; }
+.riquadro h2, .riquadro h3 { margin-top: 0; }
+
+.dettagli { list-style: none; padding: 0; margin: 0 0 1rem; }
+.dettagli li { margin: 0.2rem 0; }
+.dettagli strong { display: inline-block; min-width: 6.5rem; }
+
+.pulsante {
+  display: inline-block;
+  background: var(--giallo);
+  color: var(--testo);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--giallo);
+}
+.pulsante:hover { background: #fff; color: var(--testo); }
+
+/* ---------- Home ---------- */
+
+.apertura { text-align: center; margin-bottom: 2rem; }
+.apertura img { margin: 0 auto 1rem; width: min(100%, 30rem); }
+.apertura .motto { font-size: 1.35rem; font-weight: 600; margin: 0; }
+
+.invito {
+  text-align: center;
+  background: var(--giallo-chiaro);
+  border: 1px solid var(--giallo);
+  border-radius: var(--raggio);
+  padding: 1.5rem;
+  margin: 2.5rem 0;
+}
+.invito p { margin-bottom: 1rem; }
+
+/* ---------- Elenco notizie ---------- */
+
+.notizie { list-style: none; padding: 0; margin: 0; }
+.notizie li {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1rem;
+}
+.notizie h2, .notizie h3 { margin: 0 0 0.2rem; font-size: 1.2rem; }
+.notizie h2 a, .notizie h3 a { text-decoration: none; color: var(--testo); }
+.notizie h2 a:hover, .notizie h3 a:hover { color: var(--viola); }
+.notizie .data { margin-bottom: 0.5rem; }
+.notizie p { margin: 0; }
+
+/* ---------- Coristi ---------- */
+
+.coristi {
+  list-style: none;
+  padding: 0;
+  columns: 2 14rem;
+  column-gap: 2rem;
+}
+.coristi li { padding: 0.35rem 0; border-bottom: 1px dashed var(--bordo); break-inside: avoid; }
+
+/* ---------- Playlist ---------- */
+
+.brani { display: grid; gap: 1.25rem; }
+
+.brano {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  overflow: hidden;
+}
+.brano__testo { padding: 0.9rem 1.2rem; }
+.brano__testo h3 { margin: 0 0 0.2rem; }
+.brano__testo p { margin: 0; color: var(--testo-tenue); }
+
+.video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Modulo ---------- */
+
+.modulo {
+  width: 100%;
+  min-height: 1400px;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: #fff;
+}
+
+/* ---------- Piede ---------- */
+
+.piede {
+  background: var(--scuro);
+  color: #eee;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+.piede a { color: var(--giallo); }
+.piede p { margin: 0.3rem 0; }
+
+@media (max-width: 40rem) {
+  .figura--destra { float: none; width: auto; margin: 1.5rem 0; }
+  .menu a { padding: 0.55rem 0.6rem; font-size: 0.9rem; }
+  main { padding-top: 1.75rem; }
+}
+
+@media print {
+  .menu, .piede, .salta, .video { display: none; }
+  body { background: #fff; }
+}
